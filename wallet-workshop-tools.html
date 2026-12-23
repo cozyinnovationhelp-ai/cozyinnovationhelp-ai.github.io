@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Workshop Tools — Money, explained simply</title>
+<meta name="description" content="Free calculators from Wallet Workshop: the 50/30/20 budget split, Roth vs Traditional comparison, and the HSA triple-tax illustration. General education only, not financial advice.">
+<style>
+  :root{
+    --navy:#0f2340; --navy2:#162f55; --gold:#e9a13b; --green:#7fd6a4;
+    --cream:#fff8ec; --muted:#c9d6ea; --line:#ffffff22;
+  }
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);color:var(--cream);margin:0;padding:20px 14px 40px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;margin:8px 0 22px}
+  header .brand{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  header h1{margin:6px 0 4px;font-size:30px;line-height:1.15}
+  header p{margin:0;color:var(--muted)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+  nav button{background:var(--navy2);color:var(--cream);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:15px;cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+  .card{background:var(--navy2);border:1px solid #e9a13b55;border-radius:18px;padding:22px}
+  .card[hidden]{display:none}
+  .card h2{margin:0 0 4px;font-size:23px}
+  .card .sub{color:var(--muted);margin:0 0 8px;line-height:1.5}
+  label{display:block;margin:16px 0 6px;color:var(--gold);font-weight:600;font-size:15px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:var(--navy);
+    color:#fff;font-size:18px}
+  input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}}
+  .results{margin-top:20px;border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .row b{color:var(--green);white-space:nowrap}
+  .row.total{font-size:19px;font-weight:700}
+  .row.total b{color:var(--gold)}
+  .bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:16px 0 4px}
+  .bar div{height:100%}
+  .bar .n{background:var(--gold)} .bar .w{background:#5b8dd9} .bar .s{background:var(--green)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:18px}
+  .note a, footer a{color:var(--gold)}
+  footer{max-width:640px;margin:26px auto 0;color:var(--muted);font-size:13.5px;line-height:1.6;
+    border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Wallet Workshop</div>
+    <h1>Money, explained simply.</h1>
+    <p>Three free calculators that go with our videos. No sign-up, nothing leaves your device.</p>
+  </header>
+
+  <nav role="tablist" aria-label="Calculators">
+    <button role="tab" aria-selected="true"  data-tab="t503020">50/30/20 Budget</button>
+    <button role="tab" aria-selected="false" data-tab="troth">Roth vs Traditional</button>
+    <button role="tab" aria-selected="false" data-tab="thsa">HSA Triple Tax</button>
+  </nav>
+
+  <!-- ============ 50/30/20 ============ -->
+  <section class="card" id="t503020" role="tabpanel">
+    <h2>50/30/20 Calculator</h2>
+    <p class="sub">Split your monthly take-home pay: 50% needs, 30% wants, 20% savings and extra debt payoff.</p>
+
+    <label for="pay">Monthly take-home pay ($)</label>
+    <input id="pay" type="number" value="4000" min="0" step="50" inputmode="decimal">
+    <div class="grid">
+      <div>
+        <label for="years1">Years invested</label>
+        <input id="years1" type="number" value="30" min="0" max="60" step="1" inputmode="numeric">
+      </div>
+      <div>
+        <label for="ret1">Assumed yearly return (%)</label>
+        <input id="ret1" type="number" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="bar" aria-hidden="true"><div class="n" style="width:50%"></div><div class="w" style="width:30%"></div><div class="s" style="width:20%"></div></div>
+    <div class="legend"><span>■ Needs 50%</span><span>■ Wants 30%</span><span>■ Savings 20%</span></div>
+
+    <div class="results">
+      <div class="row"><span>Needs — 50%</span><b id="needs"></b></div>
+      <div class="row"><span>Wants — 30%</span><b id="wants"></b></div>
+      <div class="row"><span>Savings &amp; debt payoff — 20%</span><b id="save"></b></div>
+      <div class="row"><span>Saved in one year</span><b id="year"></b></div>
+      <div class="row"><span>You put in over <span class="yrs1">30</span> years</span><b id="putin"></b></div>
+      <div class="row total"><span>20% invested monthly for <span class="yrs1">30</span> years</span><b id="future"></b></div>
+    </div>
+
+    <p class="note">Companion to <a href="https://www.youtube.com/watch?v=qjMk68VEMtM">“50/30/20 Budget Rule: The $800-a-Month Split Behind Every Retirement Account”</a>.
+    The long-term figure is an illustration using the assumed return <em>you</em> enter — it is not a promise or guarantee, and real returns vary year to year.
+    If needs take more than 50% right now, that does not mean you are failing; adjust the split gradually.</p>
+  </section>
+
+  <!-- ============ Roth vs Traditional ============ -->
+  <section class="card" id="troth" role="tabpanel" hidden>
+    <h2>Roth vs Traditional</h2>
+    <p class="sub">Same pre-tax dollars, taxed at different ends. Traditional: tax break now, taxed on withdrawal.
+    Roth: taxed now, qualified withdrawals tax-free. The winner depends on your tax rate today vs in retirement.</p>
+
+    <label for="contrib2">Monthly contribution, before tax ($)</label>
+    <input id="contrib2" type="number" value="500" min="0" step="50" inputmode="decimal">
+    <div class="grid">
+      <div>
+        <label for="years2">Years invested</label>
+        <input id="years2" type="number" value="30" min="0" max="60" step="1" inputmode="numeric">
+      </div>
+      <div>
+        <label for="ret2">Assumed yearly return (%)</label>
+        <input id="ret2" type="number" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+      </div>
+      <div>
+        <label for="taxnow">Your tax rate today (%)</label>
+        <input id="taxnow" type="number" value="22" min="0" max="60" step="1" inputmode="decimal">
+      </div>
+      <div>
+        <label for="taxlater">Tax rate in retirement (%)</label>
+        <input id="taxlater" type="number" value="22" min="0" max="60" step="1" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="row"><span>Traditional — after tax at withdrawal</span><b id="trad"></b></div>
+      <div class="row"><span>Roth — after tax today, then tax-free</span><b id="roth"></b></div>
+      <div class="row total"><span id="verdictlabel">Difference</span><b id="verdict"></b></div>
+    </div>
+
+    <p class="note">Companion to <a href="https://www.youtube.com/watch?v=IsQzqePPncc">“Roth vs Traditional 401(k)”</a>.
+    Notice: when both tax rates are equal, both sides end up the same — that is the real lesson of the video.
+    This is a simplified illustration: it ignores contribution limits, employer matches, state taxes, required minimum
+    distributions, and the fact that retirement withdrawals are usually taxed across several brackets, not one flat rate.
+    The return shown is an assumption you enter, not a guarantee.</p>
+  </section>
+
+  <!-- ============ HSA ============ -->
+  <section class="card" id="thsa" role="tabpanel" hidden>
+    <h2>HSA Triple-Tax Illustration</h2>
+    <p class="sub">An HSA is the only account that can be tax-free three times: money goes in before tax,
+    grows tax-free, and comes out tax-free for qualified medical expenses.</p>
+
+    <label for="contrib3">Monthly HSA contribution ($)</label>
+    <input id="contrib3" type="number" value="300" min="0" step="25" inputmode="decimal">
+    <div class="grid">
+      <div>
+        <label for="years3">Years invested</label>
+        <input id="years3" type="number" value="30" min="0" max="60" step="1" inputmode="numeric">
+      </div>
+      <div>
+        <label for="ret3">Assumed yearly return (%)</label>
+        <input id="ret3" type="number" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+      </div>
+      <div>
+        <label for="tax3">Your tax rate today (%)</label>
+        <input id="tax3" type="number" value="22" min="0" max="60" step="1" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="row"><span>Income tax saved each year</span><b id="hsataxyear"></b></div>
+      <div class="row"><span>You put in over <span class="yrs3">30</span> years</span><b id="hsaputin"></b></div>
+      <div class="row total"><span>Balance after <span class="yrs3">30</span> years</span><b id="hsafuture"></b></div>
+      <div class="row"><span>Tax on qualified medical withdrawals</span><b>$0</b></div>
+    </div>
+
+    <p class="note">Companion to <a href="https://www.youtube.com/watch?v=SuY8xrjvGOo">our HSA video</a>.
+    2026 IRS contribution limits are $4,400 (self-only coverage) and $8,750 (family coverage), plus a $1,000 catch-up at 55+.
+    You need a qualifying high-deductible health plan to contribute. Contributions through an employer's payroll plan can
+    also skip payroll tax, which this illustration does not add. Money taken out for non-medical spending before 65 is
+    taxed plus a 20% penalty. The return shown is an assumption you enter, not a guarantee.</p>
+  </section>
+
+  <footer>
+    <strong>Important:</strong> These calculators are for general education only and are not financial, tax, or investment
+    advice. They use simplified assumptions and the return <em>you</em> enter — nothing here is a promise or guarantee of
+    future results. Tax rules change; check current IRS limits and consider talking to a qualified professional about
+    your own situation. Wallet Workshop on YouTube: <a href="https://www.youtube.com/@walletworkshoptv">@walletworkshoptv</a> — Money, explained simply.
+  </footer>
+</div>
+
+<script>
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const num = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+const fvMonthly = (monthly, yearlyReturnPct, years) => {
+  const r = yearlyReturnPct / 100 / 12, n = Math.round(years * 12);
+  return r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r);
+};
+
+function calc503020(){
+  const pay = num('pay'), years = num('years1'), ret = num('ret1');
+  const m = pay * 0.2;
+  document.getElementById('needs').textContent  = fmt(pay * 0.5);
+  document.getElementById('wants').textContent  = fmt(pay * 0.3);
+  document.getElementById('save').textContent   = fmt(m);
+  document.getElementById('year').textContent   = fmt(m * 12);
+  document.getElementById('putin').textContent  = fmt(m * 12 * years);
+  document.getElementById('future').textContent = fmt(fvMonthly(m, ret, years));
+  document.querySelectorAll('.yrs1').forEach(e => e.textContent = years);
+}
+
+function calcRoth(){
+  const c = num('contrib2'), years = num('years2'), ret = num('ret2');
+  const now = num('taxnow') / 100, later = num('taxlater') / 100;
+  const trad = fvMonthly(c, ret, years) * (1 - later);        // taxed at withdrawal
+  const roth = fvMonthly(c * (1 - now), ret, years);          // taxed today
+  document.getElementById('trad').textContent = fmt(trad);
+  document.getElementById('roth').textContent = fmt(roth);
+  const diff = Math.abs(trad - roth);
+  document.getElementById('verdictlabel').textContent =
+    diff < 1 ? 'Difference — a tie at equal tax rates'
+             : (trad > roth ? 'Traditional ahead by' : 'Roth ahead by');
+  document.getElementById('verdict').textContent = fmt(diff);
+}
+
+function calcHsa(){
+  const c = num('contrib3'), years = num('years3'), ret = num('ret3'), tax = num('tax3') / 100;
+  document.getElementById('hsataxyear').textContent = fmt(c * 12 * tax);
+  document.getElementById('hsaputin').textContent   = fmt(c * 12 * years);
+  document.getElementById('hsafuture').textContent  = fmt(fvMonthly(c, ret, years));
+  document.querySelectorAll('.yrs3').forEach(e => e.textContent = years);
+}
+
+const calcAll = () => { calc503020(); calcRoth(); calcHsa(); };
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', calcAll));
+calcAll();
+
+// Tabs
+const tabs = document.querySelectorAll('nav button');
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+  document.querySelectorAll('.card').forEach(c => c.hidden = c.id !== btn.dataset.tab);
+}));
+// Deep link: #roth or #hsa opens that calculator
+if (location.hash === '#roth') document.querySelector('[data-tab="troth"]').click();
+if (location.hash === '#hsa')  document.querySelector('[data-tab="thsa"]').click();
+</script>
+</body>
+</html>
